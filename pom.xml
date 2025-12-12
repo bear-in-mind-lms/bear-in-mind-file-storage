@@ -5,40 +5,47 @@
 
     <groupId>com.kwezal.bearinmind</groupId>
     <artifactId>bear-in-mind-file-storage</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <name>Bear in Mind File Storage</name>
     <description>The OpenAPI specification for file management</description>
 
     <properties>
-        <java.version>8</java.version>
+        <java.version>25</java.version>
 
-        <!-- Deploy Properties -->
+        <!-- Deployment Properties -->
         <github.global.server>github</github.global.server>
         <repository-owner>bear-in-mind-lms</repository-owner>
         <repository-name>bear-in-mind-file-storage</repository-name>
         <branch-name>mvn-artifact</branch-name>
+        <artifact-directory>com/kwezal/bearinmind</artifact-directory>
+        <maven-metadata-source-path>
+            https://github.com/${repository-owner}/${repository-name}/raw/${branch-name}/${artifact-directory}/${project.artifactId}
+        </maven-metadata-source-path>
+        <maven-metadata-destination-directory>
+            ${project.build.directory}/${branch-name}/${artifact-directory}/${project.artifactId}
+        </maven-metadata-destination-directory>
 
         <!-- Plugin Versions -->
-        <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <maven-deploy-plugin.version>3.1.0</maven-deploy-plugin.version>
-        <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
+        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+        <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+        <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
         <github-site-maven-plugin.version>0.12</github-site-maven-plugin.version>
-        <openapi-generator-maven-plugin.version>6.2.1</openapi-generator-maven-plugin.version>
-        <jackson-databind-nullable.version>0.2.4</jackson-databind-nullable.version>
-        <commons-lang.version>2.6</commons-lang.version>
-        <spring-boot-starter-web.version>2.6.5</spring-boot-starter-web.version>
+        <openapi-generator-maven-plugin.version>7.17.0</openapi-generator-maven-plugin.version>
+        <jackson-databind-nullable.version>0.2.8</jackson-databind-nullable.version>
+        <spring-boot-starter-web.version>4.0.0</spring-boot-starter-web.version>
+        <jakarta.validation-api.version>4.0.0-M1</jakarta.validation-api.version>
     </properties>
 
     <dependencies>
         <dependency>
-            <groupId>commons-lang</groupId>
-            <artifactId>commons-lang</artifactId>
-            <version>${commons-lang.version}</version>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <version>${spring-boot-starter-web.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <version>${jakarta.validation-api.version}</version>
         </dependency>
 
         <!-- OPEN API -->
@@ -87,6 +94,7 @@
                             <generateModelTests>false</generateModelTests>
                             <configOptions>
                                 <interfaceOnly>true</interfaceOnly>
+                                <useJakartaEe>true</useJakartaEe>
                             </configOptions>
                         </configuration>
                     </execution>
@@ -105,6 +113,7 @@
                             <generateModelTests>false</generateModelTests>
                             <configOptions>
                                 <interfaceOnly>true</interfaceOnly>
+                                <useJakartaEe>true</useJakartaEe>
                             </configOptions>
                         </configuration>
                     </execution>
@@ -138,15 +147,15 @@
                         </goals>
                         <configuration>
                             <target>
-                                <mkdir dir="${project.build.directory}/${branch-name}/com/kwezal/bearinmind/${project.artifactId}/"/>
-                                <get src="https://github.com/${repository-owner}/${repository-name}/raw/${branch-name}/com/kwezal/bearinmind/bear-in-mind-file-storage/maven-metadata.xml"
-                                     dest="${project.build.directory}/${branch-name}/com/kwezal/bearinmind/${project.artifactId}/"
+                                <mkdir dir="${maven-metadata-destination-directory}/"/>
+                                <get src="${maven-metadata-source-path}/maven-metadata.xml"
+                                     dest="${maven-metadata-destination-directory}/"
                                      ignoreerrors="true"/>
-                                <get src="https://github.com/${repository-owner}/${repository-name}/raw/${branch-name}/com/kwezal/bearinmind/bear-in-mind-file-storage/maven-metadata.xml.md5"
-                                     dest="${project.build.directory}/${branch-name}/com/kwezal/bearinmind/${project.artifactId}/"
+                                <get src="${maven-metadata-source-path}/maven-metadata.xml.md5"
+                                     dest="${maven-metadata-destination-directory}/"
                                      ignoreerrors="true"/>
-                                <get src="https://github.com/${repository-owner}/${repository-name}/raw/${branch-name}/com/kwezal/bearinmind/bear-in-mind-file-storage/maven-metadata.xml.sha1"
-                                     dest="${project.build.directory}/${branch-name}/com/kwezal/bearinmind/${project.artifactId}/"
+                                <get src="${maven-metadata-source-path}/maven-metadata.xml.sha1"
+                                     dest="${maven-metadata-destination-directory}/"
                                      ignoreerrors="true"/>
                             </target>
                         </configuration>
